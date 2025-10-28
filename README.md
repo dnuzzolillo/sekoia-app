@@ -1,59 +1,44 @@
 # SekoiaApp
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.5.
+Hello Sekoia engineering team! Thanks for taking the time to look at this repo. I put it together to demonstrate my skills so we can chat developer to developer.
 
-## Development server
+## Why this app looks big
 
-To start a local development server, run:
+The app is intentionally oversized for a simple demo. I wanted to show how I usually structure projects, the kind of decisions I make, and the enterprise-style apps I have worked on.
 
-```bash
-ng serve
-```
+## Architecture
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- The scaffold is inspired by Domain-Driven Design, but simplified so it stays practical. You will see folders like `domain`, `ui` to keep responsibilities clear.
+- State is managed with an NgRx store. Effects and selectors keep business logic out of the UI components.
 
-## Code scaffolding
+## Tooling
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- Angular ESLint (`npm run lint`) keeps the codebase consistent.
+- Prettier (`npm run format`) applies formatting rules across TypeScript and HTML.
+- Tailwind CSS is in the PostCSS pipeline for utility-first styling and fast iteration on layout.
 
-```bash
-ng generate component component-name
-```
+## Still on my list
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+- Improve error messages and add success notifications.
+- Add small animations and better loading states for each view.
+- Write e2e tests to cover the full flow against a simulated or real backend.
+- Accessibility details.
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+## Useful scripts
 
 ```bash
-ng build
+# dev server on http://localhost:4200
+npm start
+
+# unit tests with Karma
+npm test
+
+# production build
+npm run build
+
+# formatting and linting
+npm run format
+npm run lint
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Feel free to reach out with questions or ideas. I am happy to dive deeper into any part of the implementation.
