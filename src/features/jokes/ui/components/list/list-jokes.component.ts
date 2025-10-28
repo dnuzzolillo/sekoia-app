@@ -11,4 +11,5 @@ import { JokeTextPipe } from "../../pipes/joke-text.pipe";
 })
 export class ListJokesComponent {
     @Input({ required: true }) jokes: Joke[] = [];
+    @Input() errorMessage: string | null = null;
 }

@@ -15,8 +15,9 @@
         name="term"
         autocomplete="off"
         [(ngModel)]="term"
+        (ngModelChange)="onTermChange($event)"
         placeholder="find a joke"
-        class="h-9 w-full rounded-lg border border-[#B2B2E4] bg-[#f6f7ff] pl-11 pr-4 text-sm placeholder:text-[#9aa3db] transition focus:border-[#7f8dff] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[rgba(127,141,255,0.25)]"
+        class="h-9 w-full rounded-lg border border-[#B2B2E4] bg-[#f6f7ff] pl-11 pr-4 text-sm placeholder:text-[#6D6E9C] transition focus:bg-white focus:outline-none focus:ring-4 focus:ring-[rgba(159,159,159,0.25)]"
       />
     </label>
 

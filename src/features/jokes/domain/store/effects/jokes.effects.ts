@@ -13,12 +13,14 @@ export class JokesEffects {
   readonly loadJokes$ = createEffect(() =>
     this.actions$.pipe(
       ofType(JokesActions.loadJokes),
-      switchMap(({ offset, contains }) => {
-        const safeLimit = 10;
-        const safeOffset = typeof offset === 'number' && offset >= 0 ? offset : 0;
-        const options = contains ? { contains } : {};
-        return this.jokeApiService.getJokes().pipe(
-          map(({jokes}) => JokesActions.loadJokesSuccess({ jokes })),
+      switchMap(({ contains }) => {
+        const trimmedContains =
+          typeof contains === 'string' && contains.trim().length > 0
+            ? contains.trim()
+            : undefined;
+
+        return this.jokeApiService.getJokes({ contains: trimmedContains }).pipe(
+          map(({ jokes }) => JokesActions.loadJokesSuccess({ jokes })),
           catchError((error) =>
             of(JokesActions.loadJokesFailure({ error: this.toErrorMessage(error) }))
           )

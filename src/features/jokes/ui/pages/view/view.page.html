@@ -1,8 +1,19 @@
 <section class="view-page">
   <h1 class="font-bold text-2xl leading-[1.4] text-center mb-5 ">
-    Título principal
+    WikiJokes
   </h1>
 
-  <app-jokes-search-bar />
-  <app-list-jokes [jokes]="(jokes$ | async) ?? []" />
+  <app-jokes-search-bar (search)="onSearch($event)" />
+
+  @if (loading$ | async) {
+    <div class="loading-indicator" role="status" aria-live="polite">
+      <span class="loading-spinner" aria-hidden="true"></span>
+      <span class="sr-only">Loading jokes...</span>
+    </div>
+  }
+
+  <app-list-jokes
+    [jokes]="(jokes$ | async) ?? []"
+    [errorMessage]="(error$ | async) ?? null"
+  />
 </section>
