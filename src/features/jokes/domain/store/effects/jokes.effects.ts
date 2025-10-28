@@ -1,12 +1,15 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { catchError, map, switchMap } from 'rxjs/operators';
 import { of } from 'rxjs';
-import { JokeApiService } from '../../services/joke-api.service';
 import * as JokesActions from '../actions/jokes.actions';
+import { JokeApiService } from '../../services/joke-api.service';
 
 @Injectable()
 export class JokesEffects {
+  private readonly actions$ = inject(Actions);
+  private readonly jokeApiService = inject(JokeApiService);
+
   readonly loadJokes$ = createEffect(() =>
     this.actions$.pipe(
       ofType(JokesActions.loadJokes),
@@ -23,11 +26,6 @@ export class JokesEffects {
       })
     )
   );
-
-  constructor(
-    private readonly actions$: Actions,
-    private readonly jokeApiService: JokeApiService
-  ) {}
 
   private toErrorMessage(error: unknown): string {
     if (error instanceof Error && error.message) {
