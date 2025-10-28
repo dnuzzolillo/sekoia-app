@@ -15,7 +15,7 @@ export type GetJokesDTO = {
 };
 
 /**
- * This Angular service provides a typed wrapper around the
+ * This service provides a wrapper around the
  * JokeAPI (https://v2.jokeapi.dev/).
  */
 @Injectable({ providedIn: 'root' })
@@ -96,7 +96,6 @@ export class JokeApiService {
     );
   }
 
-
   /**
    * Submit a joke to be reviewed and added to JokeAPI.
    */
@@ -104,6 +103,4 @@ export class JokeApiService {
     const url = `${this.baseUrl}/submit`;
     return this.http.post(url, payload);
   }
-
-
 }

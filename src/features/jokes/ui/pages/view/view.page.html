@@ -4,16 +4,9 @@
   </h1>
 
   <app-jokes-search-bar (search)="onSearch($event)" />
-
-  @if (loading$ | async) {
-    <div class="loading-indicator" role="status" aria-live="polite">
-      <span class="loading-spinner" aria-hidden="true"></span>
-      <span class="sr-only">Loading jokes...</span>
-    </div>
-  }
-
   <app-list-jokes
     [jokes]="(jokes$ | async) ?? []"
     [errorMessage]="(error$ | async) ?? null"
+    [loading]="(loading$ | async) ?? false"
   />
 </section>

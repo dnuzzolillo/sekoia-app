@@ -1,0 +1,29 @@
+@keyframes listJokesSpinnerRotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.5rem 0;
+  color: #646b8b;
+  font-size: 0.95rem;
+}
+
+.loading-spinner {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 9999px;
+  border: 3px solid #d7d8f1;
+  border-top-color: #7f8dff;
+  animation: listJokesSpinnerRotate 0.8s linear infinite;
+}
+
+.loading-text {
+  letter-spacing: 0.01em;
+  text-transform: lowercase;
+}

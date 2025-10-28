@@ -1,5 +1,10 @@
 <section class="flex flex-col gap-4 py-4">
-    @if (errorMessage) {
+    @if (loading) {
+    <div class="loading-indicator" role="status" aria-live="polite">
+        <span class="loading-spinner" aria-hidden="true"></span>
+        <span class="loading-text">loading jokes...</span>
+    </div>
+    } @else if (errorMessage) {
     <div
         class="rounded-xl border border-[#fca5a5] bg-[#fff5f5] px-4 py-3 text-sm text-[#7f1d1d]"
         role="alert"

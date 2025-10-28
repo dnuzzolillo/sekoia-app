@@ -1,8 +1,10 @@
-import { Component, EventEmitter, OnDestroy, Output } from '@angular/core';
+import { Component, DestroyRef, EventEmitter, inject, OnDestroy, OnInit, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { Subject, Subscription } from 'rxjs';
-import { debounceTime, distinctUntilChanged, map } from 'rxjs/operators';
+import { debounceTime, distinctUntilChanged, map, takeUntil } from 'rxjs/operators';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+
 
 @Component({
   selector: 'app-jokes-search-bar',
@@ -10,23 +12,23 @@ import { debounceTime, distinctUntilChanged, map } from 'rxjs/operators';
   imports: [FormsModule, RouterLink],
   templateUrl: './search-bar.component.html'
 })
-export class SearchBarComponent implements OnDestroy {
+export class SearchBarComponent implements OnInit {
   @Output() search = new EventEmitter<string>();
 
   term = '';
-  private readonly searchChanges$ = new Subject<string>();
-  private readonly subscription = new Subscription();
 
-  constructor() {
-    this.subscription.add(
-      this.searchChanges$
-        .pipe(
-          debounceTime(300),
-          map((term) => term.trim()),
-          distinctUntilChanged()
-        )
-        .subscribe((term) => this.search.emit(term))
-    );
+  private readonly destroy: DestroyRef = inject(DestroyRef);
+  private readonly searchChanges$ = new Subject<string>();
+
+  ngOnInit(): void {
+    this.searchChanges$
+      .pipe(
+        takeUntilDestroyed(this.destroy),
+        debounceTime(300),
+        map((term) => term.trim()),
+        distinctUntilChanged()
+      )
+      .subscribe((term) => this.search.emit(term))
   }
 
   onTermChange(term: string): void {
@@ -35,9 +37,5 @@ export class SearchBarComponent implements OnDestroy {
 
   onSubmit(): void {
     this.search.emit(this.term.trim());
-  }
-
-  ngOnDestroy(): void {
-    this.subscription.unsubscribe();
   }
 }
