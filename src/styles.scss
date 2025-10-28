@@ -1,1 +1,14 @@
-/* You can add global styles to this file, and also import other style files */
+@use "tailwindcss";
+
+// Tailwind override
+@theme {
+  --color-background: #FFF;
+  --color-background-secondary: #F8F9FC;
+  --text-2xl: 1.25rem;
+}
+
+html, body { height: 100%; }
+body { margin: 0; font-family: "Inter", sans-serif; }
+body {
+  @apply bg-background-secondary flex justify-center items-start p-2;
+}
