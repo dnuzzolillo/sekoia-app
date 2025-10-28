@@ -17,8 +17,8 @@ export class JokesEffects {
         const safeLimit = 10;
         const safeOffset = typeof offset === 'number' && offset >= 0 ? offset : 0;
         const options = contains ? { contains } : {};
-        return this.jokeApiService.getJokes(safeLimit, safeOffset, options).pipe(
-          map((jokes) => JokesActions.loadJokesSuccess({ jokes })),
+        return this.jokeApiService.getJokes().pipe(
+          map(({jokes}) => JokesActions.loadJokesSuccess({ jokes })),
           catchError((error) =>
             of(JokesActions.loadJokesFailure({ error: this.toErrorMessage(error) }))
           )

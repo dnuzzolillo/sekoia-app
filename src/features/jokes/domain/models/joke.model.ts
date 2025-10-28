@@ -13,5 +13,6 @@ export interface Joke {
     explicit: boolean;
   };
   id: number;
+  safe?: boolean;
   lang: string;
 }
