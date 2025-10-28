@@ -1,6 +1,39 @@
-<section class="create-page">
-  <h1 class="text-3xl font-bold">Create Page</h1>
-  <p class="mt-2 text-base text-gray-600">
-    Use this page to create new records.
-  </p>
+<section class="create-page flex flex-col gap-6">
+  <a
+    routerLink="/"
+    class="group inline-flex w-max items-center gap-2 text-sm font-medium text-[#646b8b] transition hover:text-[#242474]"
+  >
+    <span class="material-symbols-rounded text-[18px]" aria-hidden="true"> arrow_back </span>
+    <span>Back to jokes</span>
+  </a>
+
+  <header class="flex flex-col items-center gap-2 text-center">
+    <h1 class="text-3xl font-bold text-[#242474]">Submit a joke</h1>
+    <p class="text-sm text-[#646b8b]">
+      Share your favourite joke with the JokeAPI community for a chance to see it featured.
+    </p>
+  </header>
+
+  @if (submissionSuccess()) {
+    <div
+      class="rounded-xl border border-[#bbf7d0] bg-[#f0fdf4] px-4 py-3 text-sm font-medium text-[#166534]"
+      role="status"
+      aria-live="polite"
+    >
+      Thanks! Your joke was sent to moderation. It will appear once approved by JokeAPI.
+    </div>
+  } @else if (submissionError()) {
+    <div
+      class="rounded-xl border border-[#fca5a5] bg-[#fff5f5] px-4 py-3 text-sm font-medium text-[#7f1d1d]"
+      role="alert"
+    >
+      {{ submissionError() }}
+    </div>
+  }
+
+  <app-create-joke-form
+    [submitting]="submitting()"
+    (submitJoke)="onSubmit($event)"
+    (cancel)="onCancel()"
+  />
 </section>
