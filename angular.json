@@ -85,11 +85,23 @@
               "src/styles.scss"
             ]
           }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "src/**/*.ts",
+              "src/**/*.html"
+            ]
+          }
         }
       }
     }
   },
   "cli": {
-    "analytics": "4c6ac130-cac3-495d-a203-a45f40edbef5"
+    "analytics": "4c6ac130-cac3-495d-a203-a45f40edbef5",
+    "schematicCollections": [
+      "angular-eslint"
+    ]
   }
 }
