@@ -1,0 +1,41 @@
+<section class="flex flex-col gap-4">
+  <h1 class="text-center text-xl font-semibold tracking-wide text-[#1b1c7d]">
+    WikiJokes
+  </h1>
+
+  <form class="flex items-center gap-3" (ngSubmit)="onSubmit()" role="search" novalidate>
+    <label class="relative flex-1" aria-label="Search jokes">
+      <span
+        class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#7a84c5]"
+        aria-hidden="true"
+      >
+        <span class="material-symbols-rounded text-[18px] md:text-[20px] leading-none">
+          search
+        </span>
+      </span>
+
+      <input
+        type="search"
+        name="term"
+        autocomplete="off"
+        [(ngModel)]="term"
+        placeholder="find a joke"
+        class="h-12 w-full rounded-xl border border-[#bfc8ff] bg-[#f6f7ff] pl-11 pr-4 text-sm text-[#1d1e81] placeholder:text-[#9aa3db] transition focus:border-[#7f8dff] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[rgba(127,141,255,0.25)]"
+      />
+    </label>
+
+    <button type="submit" class="sr-only">
+      Search
+    </button>
+
+    <a
+      routerLink="/create"
+      class="flex h-12 w-12 items-center justify-center rounded-xl border border-[#bfc8ff] bg-[#f6f7ff] text-[#4c53b5] transition hover:border-[#909dff] hover:text-[#242474] hover:shadow-[0px_6px_18px_rgba(127,141,255,0.18)] focus:outline-none focus:ring-4 focus:ring-[rgba(127,141,255,0.25)]"
+    >
+      <span class="sr-only">Create joke</span>
+      <span class="material-symbols-rounded text-[24px]" aria-hidden="true">
+        add
+      </span>
+    </a>
+  </form>
+</section>
