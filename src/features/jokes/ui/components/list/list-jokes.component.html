@@ -8,26 +8,23 @@
         <span class="loading-text">loading jokes...</span>
     </div>
     } @else if (errorMessage) {
-    <div
-        class="rounded-xl border border-[#fca5a5] bg-[#fff5f5] px-4 py-3 text-sm text-[#7f1d1d]"
-        role="alert"
-    >
+    <div class="alert alert-danger" role="alert">
         Could not load the jokes: {{ errorMessage }}
     </div>
     } @else if (jokes.length === 0) {
-    <p class="text-center text-sm text-[#646b8b]">No jokes found.</p>
+    <p class="text-center text-sm text-muted">No jokes found.</p>
     } @else {
     <ul class="flex flex-col gap-4 m-0 p-0 list-none" role="list">
         @for (joke of jokes; track joke.id) {
         <li role="listitem">
             <article
-                class="bg-white border border-[#d7d8f1] rounded-2xl p-4 pt-2 transition duration-200 ease-in-out hover:shadow-[0_10px_24px_rgba(35,37,59,0.08)] hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7f8dff] focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+                class="bg-surface border border-default rounded-2xl p-4 pt-2 transition duration-200 ease-in-out hover:shadow-elevated hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-soft)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-surface)]"
                 tabindex="0"
                 [attr.aria-labelledby]="'joke-text-' + joke.id"
                 [attr.aria-describedby]="(joke.type || joke.category) ? 'joke-meta-' + joke.id : null"
             >
                 <p
-                    class="mb-2 text-[0.9rem] leading-relaxed"
+                    class="mb-2 text-sm leading-relaxed"
                     [id]="'joke-text-' + joke.id"
                 >
                     {{ joke | jokeText }}
@@ -41,18 +38,14 @@
                 >
                     @if (joke.type) {
                     <li>
-                        <span
-                            class="inline-flex items-center justify-center px-3 py-1 rounded-full border border-[#B2B2E4] text-[#2D2E83] text-xs font-semibold tracking-[0.01em]"
-                        >
+                        <span class="badge">
                             {{ joke.type }}
                         </span>
                     </li>
                     }
                     @if (joke.category) {
                     <li>
-                        <span
-                            class="inline-flex items-center justify-center px-3 py-1 rounded-full border border-[#B2B2E4] text-[#2D2E83] text-xs font-semibold tracking-[0.01em]"
-                        >
+                        <span class="badge">
                             {{ joke.category }}
                         </span>
                     </li>

@@ -1,28 +1,28 @@
-<section class="rounded-2xl border border-[#d7d8f1] bg-white p-6 shadow-sm md:p-8">
+<section class="rounded-2xl border border-default bg-surface p-6 shadow-sm md:p-8">
   <form class="flex flex-col gap-6" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
     <header class="flex flex-col gap-1">
-      <h2 class="text-xl font-semibold text-[#242474]">Submit a new joke</h2>
-      <p class="text-sm text-[#646b8b]">
+      <h2 class="text-xl font-semibold text-strong">Submit a new joke</h2>
+      <p class="text-sm text-muted">
         Provide the details below and we'll forward it to JokeAPI for moderation.
       </p>
     </header>
 
     <div class="grid gap-4 md:grid-cols-2">
       <label class="flex flex-col gap-2">
-        <span class="text-sm font-medium text-[#242474]">Format version</span>
+        <span class="text-sm font-medium text-strong">Format version</span>
         <input
           type="number"
           inputmode="numeric"
           min="1"
           max="3"
           formControlName="formatVersion"
-          class="h-10 w-full rounded-lg border border-[#B2B2E4] bg-[#f6f7ff] px-3 text-sm text-[#242474] transition focus:bg-white focus:outline-none focus:ring-4 focus:ring-[rgba(127,141,255,0.25)]"
+          class="form-field control-md"
           [attr.aria-invalid]="isInvalid('formatVersion')"
           [attr.aria-required]="true"
           [attr.aria-describedby]="isInvalid('formatVersion') ? 'formatVersion-error' : null"
         />
         @if (isInvalid('formatVersion')) {
-          <p id="formatVersion-error" class="text-xs font-medium text-[#d23d4f]" role="alert">
+          <p id="formatVersion-error" class="text-xs font-medium form-error" role="alert">
             @if (form.controls.formatVersion.errors?.['required']) {
               Format version is required.
             } @else if (form.controls.formatVersion.errors?.['min']) {
@@ -35,10 +35,10 @@
       </label>
 
       <label class="flex flex-col gap-2">
-        <span class="text-sm font-medium text-[#242474]">Language</span>
+        <span class="text-sm font-medium text-strong">Language</span>
         <select
           formControlName="lang"
-          class="h-10 w-full appearance-none rounded-lg border border-[#B2B2E4] bg-[#f6f7ff] px-3 text-sm text-[#242474] transition focus:bg-white focus:outline-none focus:ring-4 focus:ring-[rgba(127,141,255,0.25)]"
+          class="form-field control-md appearance-none"
           [attr.aria-invalid]="isInvalid('lang')"
           [attr.aria-required]="true"
           [attr.aria-describedby]="isInvalid('lang') ? 'lang-error' : null"
@@ -48,17 +48,17 @@
           }
         </select>
         @if (isInvalid('lang')) {
-          <p id="lang-error" class="text-xs font-medium text-[#d23d4f]" role="alert">
+          <p id="lang-error" class="text-xs font-medium form-error" role="alert">
             Please select a valid two-letter language code.
           </p>
         }
       </label>
 
       <label class="flex flex-col gap-2 md:col-span-2">
-        <span class="text-sm font-medium text-[#242474]">Category</span>
+        <span class="text-sm font-medium text-strong">Category</span>
         <select
           formControlName="category"
-          class="h-10 w-full appearance-none rounded-lg border border-[#B2B2E4] bg-[#f6f7ff] px-3 text-sm text-[#242474] transition focus:bg-white focus:outline-none focus:ring-4 focus:ring-[rgba(127,141,255,0.25)]"
+          class="form-field control-md appearance-none"
           [attr.aria-invalid]="isInvalid('category')"
           [attr.aria-required]="true"
           [attr.aria-describedby]="isInvalid('category') ? 'category-error' : null"
@@ -68,7 +68,7 @@
           }
         </select>
         @if (isInvalid('category')) {
-          <p id="category-error" class="text-xs font-medium text-[#d23d4f]" role="alert">
+          <p id="category-error" class="text-xs font-medium form-error" role="alert">
             Category is required.
           </p>
         }
@@ -76,10 +76,10 @@
     </div>
 
     <label class="flex flex-col gap-2">
-      <span class="text-sm font-medium text-[#242474]">Joke format</span>
+      <span class="text-sm font-medium text-strong">Joke format</span>
       <select
         formControlName="type"
-        class="h-10 w-full appearance-none rounded-lg border border-[#B2B2E4] bg-[#f6f7ff] px-3 text-sm text-[#242474] transition focus:bg-white focus:outline-none focus:ring-4 focus:ring-[rgba(127,141,255,0.25)]"
+        class="form-field control-md appearance-none"
         aria-label="Joke format"
       >
         @for (option of typeOptions; track option) {
@@ -91,18 +91,18 @@
     <section class="flex flex-col gap-4">
       @if (showSingleFields) {
         <label class="flex flex-col gap-2">
-          <span class="text-sm font-medium text-[#242474]">Joke text</span>
+          <span class="text-sm font-medium text-strong">Joke text</span>
           <textarea
             formControlName="joke"
             rows="6"
-            class="w-full rounded-lg border border-[#B2B2E4] bg-[#f6f7ff] px-3 py-2 text-sm leading-relaxed text-[#242474] transition focus:bg-white focus:outline-none focus:ring-4 focus:ring-[rgba(127,141,255,0.25)]"
+            class="form-field form-field--textarea"
             placeholder="Tell us your best one-liner"
             [attr.aria-invalid]="isInvalid('joke')"
             [attr.aria-required]="true"
             [attr.aria-describedby]="isInvalid('joke') ? 'joke-error' : null"
           ></textarea>
           @if (isInvalid('joke')) {
-            <p id="joke-error" class="text-xs font-medium text-[#d23d4f]" role="alert">
+            <p id="joke-error" class="text-xs font-medium form-error" role="alert">
               @if (form.controls.joke.errors?.['required']) {
                 A joke is required for the single format.
               } @else if (form.controls.joke.errors?.['minlength']) {
@@ -116,18 +116,18 @@
       } @else if (showTwoPartFields) {
         <div class="grid gap-4 md:grid-cols-2">
           <label class="flex flex-col gap-2">
-            <span class="text-sm font-medium text-[#242474]">Setup</span>
+            <span class="text-sm font-medium text-strong">Setup</span>
             <textarea
               formControlName="setup"
               rows="4"
-              class="w-full rounded-lg border border-[#B2B2E4] bg-[#f6f7ff] px-3 py-2 text-sm leading-relaxed text-[#242474] transition focus:bg-white focus:outline-none focus:ring-4 focus:ring-[rgba(127,141,255,0.25)]"
+              class="form-field form-field--textarea"
               placeholder="Set the stage..."
               [attr.aria-invalid]="isInvalid('setup')"
               [attr.aria-required]="true"
               [attr.aria-describedby]="isInvalid('setup') ? 'setup-error' : null"
             ></textarea>
             @if (isInvalid('setup')) {
-              <p id="setup-error" class="text-xs font-medium text-[#d23d4f]" role="alert">
+              <p id="setup-error" class="text-xs font-medium form-error" role="alert">
                 @if (form.controls.setup.errors?.['required']) {
                   A setup is required for two-part jokes.
                 } @else if (form.controls.setup.errors?.['minlength']) {
@@ -140,18 +140,18 @@
           </label>
 
           <label class="flex flex-col gap-2">
-            <span class="text-sm font-medium text-[#242474]">Delivery</span>
+            <span class="text-sm font-medium text-strong">Delivery</span>
             <textarea
               formControlName="delivery"
               rows="4"
-              class="w-full rounded-lg border border-[#B2B2E4] bg-[#f6f7ff] px-3 py-2 text-sm leading-relaxed text-[#242474] transition focus:bg-white focus:outline-none focus:ring-4 focus:ring-[rgba(127,141,255,0.25)]"
+              class="form-field form-field--textarea"
               placeholder="...and the punchline!"
               [attr.aria-invalid]="isInvalid('delivery')"
               [attr.aria-required]="true"
               [attr.aria-describedby]="isInvalid('delivery') ? 'delivery-error' : null"
             ></textarea>
             @if (isInvalid('delivery')) {
-              <p id="delivery-error" class="text-xs font-medium text-[#d23d4f]" role="alert">
+              <p id="delivery-error" class="text-xs font-medium form-error" role="alert">
                 @if (form.controls.delivery.errors?.['required']) {
                   A delivery is required for two-part jokes.
                 } @else if (form.controls.delivery.errors?.['minlength']) {
@@ -167,27 +167,27 @@
     </section>
 
     <fieldset
-      class="rounded-xl border border-dashed border-[#CBCFE1] px-4 py-4"
+      class="rounded-xl border border-dashed border-subtle px-4 py-4"
       aria-describedby="flags-help"
     >
-      <legend class="px-1 text-sm font-semibold uppercase tracking-wide text-[#646b8b]">
+      <legend class="px-1 text-sm font-semibold uppercase tracking-wide text-muted">
         Content flags
       </legend>
       <div class="mt-3 grid gap-3 md:grid-cols-3">
         <div formGroupName="flags" class="contents">
           @for (flag of flagOptions; track flag.key) {
-            <label class="flex cursor-pointer items-center gap-3 rounded-lg border border-[#E2E3F6] bg-[#f6f7ff] px-3 py-2 text-sm font-medium text-[#242474] transition hover:border-[#b1b4ff] hover:bg-white focus-within:border-[#5E60CE] focus-within:bg-white">
+            <label class="toggle-card">
               <input
                 type="checkbox"
                 [formControlName]="flag.key"
-                class="h-4 w-4 rounded border border-[#B2B2E4] text-[#5E60CE] focus:ring-[#5E60CE]"
+                class="form-checkbox"
               />
               <span>{{ flag.label }}</span>
             </label>
           }
         </div>
       </div>
-      <p id="flags-help" class="mt-3 text-xs text-[#646b8b]">
+      <p id="flags-help" class="mt-3 text-xs text-muted">
         Select any flags that apply so moderators can review the joke appropriately.
       </p>
     </fieldset>
@@ -196,7 +196,7 @@
       <button
         type="button"
         (click)="onReset()"
-        class="inline-flex items-center justify-center rounded-lg border border-[#CBCFE1] bg-white px-4 py-2 text-sm font-semibold text-[#242474] transition hover:border-[#909dff] hover:text-[#242474] hover:shadow-[0px_6px_18px_rgba(127,141,255,0.18)] focus:outline-none focus:ring-4 focus:ring-[rgba(127,141,255,0.25)]"
+        class="btn"
       >
         Reset
       </button>
@@ -204,7 +204,7 @@
       <button
         type="button"
         (click)="onCancel()"
-        class="inline-flex items-center justify-center rounded-lg border border-transparent px-4 py-2 text-sm font-semibold text-[#646b8b] transition hover:text-[#242474] focus:outline-none focus:ring-4 focus:ring-[rgba(127,141,255,0.15)]"
+        class="btn btn-ghost"
       >
         Cancel
       </button>
@@ -212,7 +212,7 @@
       <button
         type="submit"
         [disabled]="submitting"
-        class="inline-flex items-center justify-center rounded-lg border border-[#5E60CE] bg-[#5E60CE] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(94,96,206,0.34)] focus:outline-none focus:ring-4 focus:ring-[rgba(94,96,206,0.35)] disabled:translate-y-0 disabled:border-[#a3a4dd] disabled:bg-[#a3a4dd] disabled:shadow-none disabled:hover:translate-y-0 disabled:hover:shadow-none"
+        class="btn btn-primary"
       >
         @if (submitting) {
           <span

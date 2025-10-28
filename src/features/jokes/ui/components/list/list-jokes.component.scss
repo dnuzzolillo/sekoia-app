@@ -10,16 +10,16 @@
   justify-content: center;
   gap: 0.75rem;
   padding: 1.5rem 0;
-  color: #646b8b;
-  font-size: 0.95rem;
+  color: var(--color-text-subtle);
+  font-size: var(--text-sm-plus);
 }
 
 .loading-spinner {
-  width: 1.75rem;
-  height: 1.75rem;
+  width: var(--size-spinner);
+  height: var(--size-spinner);
   border-radius: 9999px;
-  border: 3px solid #d7d8f1;
-  border-top-color: #7f8dff;
+  border: 3px solid var(--color-border-default);
+  border-top-color: var(--color-primary-soft);
   animation: listJokesSpinnerRotate 0.8s linear infinite;
 }
 
