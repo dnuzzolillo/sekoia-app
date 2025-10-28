@@ -1,4 +1,7 @@
-<section class="flex flex-col gap-4 py-4">
+<section
+    class="flex flex-col gap-4 py-4"
+    aria-label="Jokes list"
+>
     @if (loading) {
     <div class="loading-indicator" role="status" aria-live="polite">
         <span class="loading-spinner" aria-hidden="true"></span>
@@ -14,33 +17,51 @@
     } @else if (jokes.length === 0) {
     <p class="text-center text-sm text-[#646b8b]">No jokes found.</p>
     } @else {
-    @for (joke of jokes; track joke.id) {
-    <article
-        class="bg-white border border-[#d7d8f1] rounded-2xl p-4 pt-2 transition duration-200 ease-in-out hover:shadow-[0_10px_24px_rgba(35,37,59,0.08)] hover:-translate-y-0.5"
-    >
-        <p class="mb-2 text-[0.9rem] leading-relaxed">
-            {{ joke | jokeText }}
-        </p>
+    <ul class="flex flex-col gap-4 m-0 p-0 list-none" role="list">
+        @for (joke of jokes; track joke.id) {
+        <li role="listitem">
+            <article
+                class="bg-white border border-[#d7d8f1] rounded-2xl p-4 pt-2 transition duration-200 ease-in-out hover:shadow-[0_10px_24px_rgba(35,37,59,0.08)] hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7f8dff] focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+                tabindex="0"
+                [attr.aria-labelledby]="'joke-text-' + joke.id"
+                [attr.aria-describedby]="(joke.type || joke.category) ? 'joke-meta-' + joke.id : null"
+            >
+                <p
+                    class="mb-2 text-[0.9rem] leading-relaxed"
+                    [id]="'joke-text-' + joke.id"
+                >
+                    {{ joke | jokeText }}
+                </p>
 
-        <ul class="flex flex-wrap gap-2 m-0 p-0 list-none">
-            @if (joke.category) {
-            <li>
-                <span
-                    class="inline-flex items-center justify-center px-3 py-1 rounded-full border border-[#B2B2E4] text-[#2D2E83] text-xs font-semibold tracking-[0.01em]"
+                @if (joke.type || joke.category) {
+                <ul
+                    class="flex flex-wrap gap-2 m-0 p-0 list-none"
+                    [id]="'joke-meta-' + joke.id"
+                    role="list"
                 >
-                    {{ joke.type }}
-                </span>
-            </li>
-            <li>
-                <span
-                    class="inline-flex items-center justify-center px-3 py-1 rounded-full border border-[#B2B2E4] text-[#2D2E83] text-xs font-semibold tracking-[0.01em]"
-                >
-                    {{ joke.category }}
-                </span>
-            </li>
-            }
-        </ul>
-    </article>
-    }
+                    @if (joke.type) {
+                    <li>
+                        <span
+                            class="inline-flex items-center justify-center px-3 py-1 rounded-full border border-[#B2B2E4] text-[#2D2E83] text-xs font-semibold tracking-[0.01em]"
+                        >
+                            {{ joke.type }}
+                        </span>
+                    </li>
+                    }
+                    @if (joke.category) {
+                    <li>
+                        <span
+                            class="inline-flex items-center justify-center px-3 py-1 rounded-full border border-[#B2B2E4] text-[#2D2E83] text-xs font-semibold tracking-[0.01em]"
+                        >
+                            {{ joke.category }}
+                        </span>
+                    </li>
+                    }
+                </ul>
+                }
+            </article>
+        </li>
+        }
+    </ul>
     }
 </section>
