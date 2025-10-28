@@ -7,8 +7,7 @@ import { JokeTextPipe } from "../../pipes/joke-text.pipe";
     selector: 'app-list-jokes',
     standalone: true,
     imports: [CommonModule, JokeTextPipe],
-    templateUrl: './list-jokes.component.html',
-    styleUrls: ['./list-jokes.component.scss']
+    templateUrl: './list-jokes.component.html'
 })
 export class ListJokesComponent {
     @Input({ required: true }) jokes: Joke[] = [];
