@@ -17,6 +17,19 @@ The app is intentionally oversized for a simple demo. I wanted to show how I usu
 - Prettier (`npm run format`) applies formatting rules across TypeScript and HTML.
 - Tailwind CSS is in the PostCSS pipeline for utility-first styling and fast iteration on layout.
 
+## Installation
+
+1. Install Node.js 18 or later.
+2. Install dependencies with:
+   ```bash
+   npm install
+   ```
+3. Start the dev server:
+   ```bash
+   npm start
+   ```
+4. Visit `http://localhost:4200` in your browser.
+
 ## Still on my list
 
 - Improve error messages and add success notifications.
