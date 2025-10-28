@@ -1,3 +1,16 @@
-<main class="w-[835px] bg-white max-w-[1] max-w-full p-6">
+<button
+  type="button"
+  class="floating-theme-toggle icon-button"
+  (click)="toggleTheme()"
+  [attr.aria-label]="themeToggleLabel()"
+  [attr.aria-pressed]="isDarkTheme()"
+>
+  <span class="sr-only">{{ themeToggleLabel() }}</span>
+  <span class="material-symbols-rounded icon-md text-muted" aria-hidden="true">
+    {{ themeToggleIcon() }}
+  </span>
+</button>
+
+<main class="w-[835px] max-w-full bg-surface text-strong p-6 transition-colors duration-300">
   <router-outlet />
 </main>

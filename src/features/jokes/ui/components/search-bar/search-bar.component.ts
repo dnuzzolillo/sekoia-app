@@ -1,8 +1,8 @@
-import { Component, DestroyRef, EventEmitter, inject, OnDestroy, OnInit, Output } from '@angular/core';
+import { Component, DestroyRef, EventEmitter, inject, OnInit, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { Subject, Subscription } from 'rxjs';
-import { debounceTime, distinctUntilChanged, map, takeUntil } from 'rxjs/operators';
+import { Subject } from 'rxjs';
+import { debounceTime, distinctUntilChanged, map } from 'rxjs/operators';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 
@@ -13,7 +13,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
   templateUrl: './search-bar.component.html'
 })
 export class SearchBarComponent implements OnInit {
-  @Output() search = new EventEmitter<string>();
+  @Output() searchTermChange = new EventEmitter<string>();
 
   term = '';
 
@@ -28,7 +28,7 @@ export class SearchBarComponent implements OnInit {
         map((term) => term.trim()),
         distinctUntilChanged()
       )
-      .subscribe((term) => this.search.emit(term))
+      .subscribe((term) => this.searchTermChange.emit(term));
   }
 
   onTermChange(term: string): void {
@@ -36,6 +36,6 @@ export class SearchBarComponent implements OnInit {
   }
 
   onSubmit(): void {
-    this.search.emit(this.term.trim());
+    this.searchTermChange.emit(this.term.trim());
   }
 }

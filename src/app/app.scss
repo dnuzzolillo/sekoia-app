@@ -1,0 +1,21 @@
+ :host {
+  display: contents;
+}
+
+.floating-theme-toggle {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 1000;
+  backdrop-filter: blur(12px);
+  background-color: var(--color-surface);
+  border-color: var(--color-border-subtle);
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .floating-theme-toggle {
+    top: 0.75rem;
+    right: 0.75rem;
+  }
+}

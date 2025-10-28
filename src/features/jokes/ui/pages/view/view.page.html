@@ -3,7 +3,7 @@
     WikiJokes
   </h1>
 
-  <app-jokes-search-bar (search)="onSearch($event)" />
+  <app-jokes-search-bar (searchTermChange)="onSearch($event)" />
   <app-list-jokes
     [jokes]="(jokes$ | async) ?? []"
     [errorMessage]="(error$ | async) ?? null"
