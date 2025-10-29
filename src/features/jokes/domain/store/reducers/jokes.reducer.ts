@@ -13,7 +13,7 @@ export interface JokesState {
 export const initialState: JokesState = {
   loading: false,
   jokes: [],
-  error: null
+  error: null,
 };
 
 const reducerInternal = createReducer(
@@ -21,23 +21,23 @@ const reducerInternal = createReducer(
   on(JokesActions.loadJokes, (state) => ({
     ...state,
     loading: true,
-    error: null
+    error: null,
   })),
   on(JokesActions.loadJokesSuccess, (state, { jokes }) => ({
     ...state,
     loading: false,
-    jokes
+    jokes,
   })),
   on(JokesActions.loadJokesFailure, (state, { error }) => ({
     ...state,
     loading: false,
-    error
-  }))
+    error,
+  })),
 );
 
 export const jokesFeature = createFeature({
   name: jokesFeatureKey,
-  reducer: reducerInternal
+  reducer: reducerInternal,
 });
 
 export const {
@@ -46,5 +46,5 @@ export const {
   selectJokesState,
   selectLoading: selectJokesLoading,
   selectJokes: selectAllJokes,
-  selectError: selectJokesError
+  selectError: selectJokesError,
 } = jokesFeature;

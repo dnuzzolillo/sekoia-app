@@ -5,7 +5,7 @@ import {
   EventEmitter,
   Input,
   Output,
-  inject
+  inject,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -25,7 +25,7 @@ interface LanguageOption {
   standalone: true,
   templateUrl: './create-joke-formt.component.html',
   imports: [CommonModule, ReactiveFormsModule],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreateJokeFormComponent {
   @Input() submitting = false;
@@ -45,7 +45,7 @@ export class CreateJokeFormComponent {
     'Dark',
     'Pun',
     'Spooky',
-    'Christmas'
+    'Christmas',
   ];
 
   readonly languageOptions: LanguageOption[] = [
@@ -54,7 +54,7 @@ export class CreateJokeFormComponent {
     { code: 'es', label: 'Spanish' },
     { code: 'fr', label: 'French' },
     { code: 'cs', label: 'Czech' },
-    { code: 'pt', label: 'Portuguese' }
+    { code: 'pt', label: 'Portuguese' },
   ];
 
   readonly flagOptions: Array<{
@@ -66,24 +66,21 @@ export class CreateJokeFormComponent {
     { key: 'political', label: 'Political' },
     { key: 'racist', label: 'Racist' },
     { key: 'sexist', label: 'Sexist' },
-    { key: 'explicit', label: 'Explicit' }
+    { key: 'explicit', label: 'Explicit' },
   ];
 
   readonly form = this.fb.nonNullable.group({
     formatVersion: this.fb.nonNullable.control(3, [
       Validators.required,
       Validators.min(1),
-      Validators.max(3)
+      Validators.max(3),
     ]),
-    category: this.fb.nonNullable.control('Any', [
-      Validators.required,
-      Validators.maxLength(60)
-    ]),
+    category: this.fb.nonNullable.control('Any', [Validators.required, Validators.maxLength(60)]),
     type: this.fb.nonNullable.control<JokeType>('single', [Validators.required]),
     joke: this.fb.nonNullable.control('', [
       Validators.required,
       Validators.minLength(10),
-      Validators.maxLength(600)
+      Validators.maxLength(600),
     ]),
     setup: this.fb.nonNullable.control('', [Validators.maxLength(400)]),
     delivery: this.fb.nonNullable.control('', [Validators.maxLength(400)]),
@@ -93,12 +90,12 @@ export class CreateJokeFormComponent {
       political: false,
       racist: false,
       sexist: false,
-      explicit: false
+      explicit: false,
     }),
     lang: this.fb.nonNullable.control('en', [
       Validators.required,
-      Validators.pattern(/^[a-z]{2}$/i)
-    ])
+      Validators.pattern(/^[a-z]{2}$/i),
+    ]),
   });
 
   constructor() {
@@ -118,7 +115,7 @@ export class CreateJokeFormComponent {
   }
 
   isInvalid(
-    controlName: 'category' | 'joke' | 'setup' | 'delivery' | 'formatVersion' | 'lang'
+    controlName: 'category' | 'joke' | 'setup' | 'delivery' | 'formatVersion' | 'lang',
   ): boolean {
     const control = this.form.controls[controlName];
     return control.invalid && (control.touched || control.dirty);
@@ -180,8 +177,8 @@ export class CreateJokeFormComponent {
         ? { joke: rawValue.joke.trim() }
         : {
             setup: rawValue.setup.trim(),
-            delivery: rawValue.delivery.trim()
-          })
+            delivery: rawValue.delivery.trim(),
+          }),
     };
 
     if (Object.keys(trimmedFlags).length > 0) {
@@ -210,9 +207,9 @@ export class CreateJokeFormComponent {
         political: false,
         racist: false,
         sexist: false,
-        explicit: false
+        explicit: false,
       },
-      lang: 'en'
+      lang: 'en',
     });
     this.form.markAsPristine();
     this.form.markAsUntouched();
@@ -232,7 +229,7 @@ export class CreateJokeFormComponent {
       jokeControl.setValidators([
         Validators.required,
         Validators.minLength(10),
-        Validators.maxLength(600)
+        Validators.maxLength(600),
       ]);
       setupControl.setValidators([Validators.maxLength(400)]);
       deliveryControl.setValidators([Validators.maxLength(400)]);
@@ -242,12 +239,12 @@ export class CreateJokeFormComponent {
       setupControl.setValidators([
         Validators.required,
         Validators.minLength(4),
-        Validators.maxLength(400)
+        Validators.maxLength(400),
       ]);
       deliveryControl.setValidators([
         Validators.required,
         Validators.minLength(4),
-        Validators.maxLength(400)
+        Validators.maxLength(400),
       ]);
       this.form.patchValue({ joke: '' }, { emitEvent: false });
     }

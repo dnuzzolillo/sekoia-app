@@ -5,12 +5,11 @@ import { Subject } from 'rxjs';
 import { debounceTime, distinctUntilChanged, map } from 'rxjs/operators';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
-
 @Component({
   selector: 'app-jokes-search-bar',
   standalone: true,
   imports: [FormsModule, RouterLink],
-  templateUrl: './search-bar.component.html'
+  templateUrl: './search-bar.component.html',
 })
 export class SearchBarComponent implements OnInit {
   @Output() searchTermChange = new EventEmitter<string>();
@@ -26,7 +25,7 @@ export class SearchBarComponent implements OnInit {
         takeUntilDestroyed(this.destroy),
         debounceTime(300),
         map((term) => term.trim()),
-        distinctUntilChanged()
+        distinctUntilChanged(),
       )
       .subscribe((term) => this.searchTermChange.emit(term));
   }

@@ -10,7 +10,7 @@ describe('ListJokesComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ListJokesComponent],
-      providers: [provideZonelessChangeDetection()]
+      providers: [provideZonelessChangeDetection()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ListJokesComponent);
@@ -43,10 +43,10 @@ describe('ListJokesComponent', () => {
           political: false,
           racist: false,
           sexist: false,
-          explicit: false
+          explicit: false,
         },
-        lang: 'en'
-      }
+        lang: 'en',
+      },
     ];
 
     component.jokes = jokes;

@@ -6,15 +6,19 @@ import { ThemeService } from './theme/theme.service';
   selector: 'app-root',
   imports: [RouterOutlet],
   templateUrl: './app.html',
-  styleUrl: './app.scss'
+  styleUrl: './app.scss',
 })
 export class App {
   protected readonly title = signal('sekoia-app');
   private readonly themeService = inject(ThemeService);
 
   protected readonly isDarkTheme = computed(() => this.themeService.isDark());
-  protected readonly themeToggleIcon = computed(() => (this.themeService.isDark() ? 'light_mode' : 'dark_mode'));
-  protected readonly themeToggleLabel = computed(() => (this.themeService.isDark() ? 'Switch to light mode' : 'Switch to dark mode'));
+  protected readonly themeToggleIcon = computed(() =>
+    this.themeService.isDark() ? 'light_mode' : 'dark_mode',
+  );
+  protected readonly themeToggleLabel = computed(() =>
+    this.themeService.isDark() ? 'Switch to light mode' : 'Switch to dark mode',
+  );
 
   protected toggleTheme(): void {
     this.themeService.toggleTheme();

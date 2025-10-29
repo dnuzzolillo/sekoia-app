@@ -13,7 +13,7 @@ describe('ViewPageComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ViewPageComponent, RouterTestingModule],
-      providers: [provideZonelessChangeDetection(), provideMockStore({})]
+      providers: [provideZonelessChangeDetection(), provideMockStore({})],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ViewPageComponent);
@@ -39,9 +39,7 @@ describe('ViewPageComponent', () => {
 
     component.onSearch(' knock knock ');
 
-    expect(dispatchSpy).toHaveBeenCalledWith(
-      JokesActions.loadJokes({ contains: ' knock knock ' })
-    );
+    expect(dispatchSpy).toHaveBeenCalledWith(JokesActions.loadJokes({ contains: ' knock knock ' }));
   });
 
   it('should dispatch loadJokes with undefined contains when search term is empty', () => {

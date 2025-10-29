@@ -3,7 +3,7 @@ import { Joke } from '../../domain/models';
 
 @Pipe({
   name: 'jokeText',
-  standalone: true
+  standalone: true,
 })
 export class JokeTextPipe implements PipeTransform {
   transform(joke: Joke | null | undefined): string {

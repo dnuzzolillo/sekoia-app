@@ -15,18 +15,16 @@ export class JokesEffects {
       ofType(JokesActions.loadJokes),
       switchMap(({ contains }) => {
         const trimmedContains =
-          typeof contains === 'string' && contains.trim().length > 0
-            ? contains.trim()
-            : undefined;
+          typeof contains === 'string' && contains.trim().length > 0 ? contains.trim() : undefined;
 
         return this.jokeApiService.getJokes({ contains: trimmedContains }).pipe(
           map(({ jokes }) => JokesActions.loadJokesSuccess({ jokes })),
           catchError((error) =>
-            of(JokesActions.loadJokesFailure({ error: this.toErrorMessage(error) }))
-          )
+            of(JokesActions.loadJokesFailure({ error: this.toErrorMessage(error) })),
+          ),
         );
-      })
-    )
+      }),
+    ),
   );
 
   private toErrorMessage(error: unknown): string {

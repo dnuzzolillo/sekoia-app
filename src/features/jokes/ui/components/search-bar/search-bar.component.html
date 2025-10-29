@@ -1,10 +1,11 @@
 <section class="flex flex-col gap-4 mb-3">
   <form class="flex items-center gap-3" (ngSubmit)="onSubmit()" role="search" novalidate>
     <label class="relative flex-1" aria-label="Search jokes">
-      <span class="pointer-events-none absolute left-3 top-[10px] text-text-subtle" aria-hidden="true">
-        <span class="material-symbols-rounded icon-sm leading-none">
-          search
-        </span>
+      <span
+        class="pointer-events-none absolute left-3 top-[10px] text-text-subtle"
+        aria-hidden="true"
+      >
+        <span class="material-symbols-rounded icon-sm leading-none"> search </span>
       </span>
 
       <input
@@ -18,15 +19,11 @@
       />
     </label>
 
-    <button type="submit" class="sr-only">
-      Search
-    </button>
+    <button type="submit" class="sr-only">Search</button>
 
     <a routerLink="/create" class="icon-button">
       <span class="sr-only">Create joke</span>
-      <span class="material-symbols-rounded icon-md text-muted" aria-hidden="true">
-        add
-      </span>
+      <span class="material-symbols-rounded icon-md text-muted" aria-hidden="true"> add </span>
     </a>
   </form>
 </section>

@@ -5,7 +5,7 @@ import {
   DestroyRef,
   ViewChild,
   inject,
-  signal
+  signal,
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs/operators';
@@ -21,7 +21,7 @@ import { CreateJokeFormComponent } from '../../components/create/create-joke-for
   imports: [CommonModule, RouterLink, CreateJokeFormComponent],
   templateUrl: './create.page.html',
   styleUrl: './create.page.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreatePageComponent {
   @ViewChild(CreateJokeFormComponent) private formComponent?: CreateJokeFormComponent;
@@ -47,7 +47,7 @@ export class CreatePageComponent {
       .submitJoke(payload)
       .pipe(
         takeUntilDestroyed(this.destroyRef),
-        finalize(() => this.submitting.set(false))
+        finalize(() => this.submitting.set(false)),
       )
       .subscribe({
         next: () => {
@@ -60,7 +60,7 @@ export class CreatePageComponent {
               ? error.message
               : 'Failed to submit the joke. Please try again.';
           this.submissionError.set(message);
-        }
+        },
       });
   }
 

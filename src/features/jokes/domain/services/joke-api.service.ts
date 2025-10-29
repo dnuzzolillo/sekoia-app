@@ -1,5 +1,4 @@
-﻿
-import { Injectable } from '@angular/core';
+﻿import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams, HttpErrorResponse } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
@@ -23,7 +22,7 @@ export class JokeApiService {
   /** Base URL for all requests to JokeAPI */
   private readonly baseUrl = 'https://v2.jokeapi.dev';
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {}
 
   /**
    * Fetch a list of jokes.
@@ -36,7 +35,7 @@ export class JokeApiService {
       .set('amount', amount.toString())
       .set(
         'blacklistFlags',
-        ['nsfw', 'religious', 'political', 'racist', 'sexist', 'explicit'].join(',')
+        ['nsfw', 'religious', 'political', 'racist', 'sexist', 'explicit'].join(','),
       );
 
     if (trimmedContains.length > 0) {
@@ -92,7 +91,7 @@ export class JokeApiService {
           return throwError(() => error);
         }
         return throwError(() => new Error(fallbackMessage));
-      })
+      }),
     );
   }
 

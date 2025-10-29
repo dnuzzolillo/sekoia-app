@@ -15,18 +15,11 @@
   </header>
 
   @if (submissionSuccess()) {
-    <div
-      class="alert alert-success"
-      role="status"
-      aria-live="polite"
-    >
+    <div class="alert alert-success" role="status" aria-live="polite">
       Thanks! Your joke was sent to moderation. It will appear once approved by JokeAPI.
     </div>
   } @else if (submissionError()) {
-    <div
-      class="alert alert-danger"
-      role="alert"
-    >
+    <div class="alert alert-danger" role="alert">
       {{ submissionError() }}
     </div>
   }

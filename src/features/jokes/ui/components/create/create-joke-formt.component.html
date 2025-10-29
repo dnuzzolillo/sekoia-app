@@ -177,11 +177,7 @@
         <div formGroupName="flags" class="contents">
           @for (flag of flagOptions; track flag.key) {
             <label class="toggle-card">
-              <input
-                type="checkbox"
-                [formControlName]="flag.key"
-                class="form-checkbox"
-              />
+              <input type="checkbox" [formControlName]="flag.key" class="form-checkbox" />
               <span>{{ flag.label }}</span>
             </label>
           }
@@ -193,27 +189,11 @@
     </fieldset>
 
     <div class="flex flex-wrap items-center justify-end gap-3">
-      <button
-        type="button"
-        (click)="onReset()"
-        class="btn"
-      >
-        Reset
-      </button>
+      <button type="button" (click)="onReset()" class="btn">Reset</button>
 
-      <button
-        type="button"
-        (click)="onCancel()"
-        class="btn btn-ghost"
-      >
-        Cancel
-      </button>
+      <button type="button" (click)="onCancel()" class="btn btn-ghost">Cancel</button>
 
-      <button
-        type="submit"
-        [disabled]="submitting"
-        class="btn btn-primary"
-      >
+      <button type="submit" [disabled]="submitting" class="btn btn-primary">
         @if (submitting) {
           <span
             class="mr-2 inline-flex h-4 w-4 animate-spin rounded-full border-2 border-white border-r-transparent"

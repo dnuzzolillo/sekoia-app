@@ -21,18 +21,14 @@
       "installMode": "lazy",
       "updateMode": "prefetch",
       "resources": {
-        "files": [
-          "/**/*.(svg|cur|jpg|jpeg|png|apng|webp|avif|gif|otf|ttf|woff|woff2)"
-        ]
+        "files": ["/**/*.(svg|cur|jpg|jpeg|png|apng|webp|avif|gif|otf|ttf|woff|woff2)"]
       }
     }
   ],
   "dataGroups": [
     {
       "name": "joke-api",
-      "urls": [
-        "https://v2.jokeapi.dev/joke/**"
-      ],
+      "urls": ["https://v2.jokeapi.dev/joke/**"],
       "cacheConfig": {
         "strategy": "freshness",
         "maxSize": 50,

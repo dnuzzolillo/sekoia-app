@@ -9,7 +9,7 @@ describe('CreateJokeFormComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [CreateJokeFormComponent],
-      providers: [provideZonelessChangeDetection()]
+      providers: [provideZonelessChangeDetection()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(CreateJokeFormComponent);
@@ -28,7 +28,7 @@ describe('CreateJokeFormComponent', () => {
       category: 'Programming',
       type: 'single',
       joke: '  A funny joke walks into a test.  ',
-      lang: 'EN'
+      lang: 'EN',
     });
     component.form.controls.flags.patchValue({ nsfw: true });
 
@@ -40,7 +40,7 @@ describe('CreateJokeFormComponent', () => {
       type: 'single',
       joke: 'A funny joke walks into a test.',
       flags: { nsfw: true },
-      lang: 'en'
+      lang: 'en',
     });
   });
 
@@ -49,7 +49,7 @@ describe('CreateJokeFormComponent', () => {
 
     component.form.patchValue({
       type: 'single',
-      joke: '   '
+      joke: '   ',
     });
 
     component.onSubmit();

@@ -1,60 +1,52 @@
-<section
-    class="flex flex-col gap-4 py-4"
-    aria-label="Jokes list"
->
-    @if (loading) {
+<section class="flex flex-col gap-4 py-4" aria-label="Jokes list">
+  @if (loading) {
     <div class="loading-indicator" role="status" aria-live="polite">
-        <span class="loading-spinner" aria-hidden="true"></span>
-        <span class="loading-text">loading jokes...</span>
+      <span class="loading-spinner" aria-hidden="true"></span>
+      <span class="loading-text">loading jokes...</span>
     </div>
-    } @else if (errorMessage) {
-    <div class="alert alert-danger" role="alert">
-        Could not load the jokes: {{ errorMessage }}
-    </div>
-    } @else if (jokes.length === 0) {
+  } @else if (errorMessage) {
+    <div class="alert alert-danger" role="alert">Could not load the jokes: {{ errorMessage }}</div>
+  } @else if (jokes.length === 0) {
     <p class="text-center text-sm text-muted">No jokes found.</p>
-    } @else {
+  } @else {
     <ul class="flex flex-col gap-4 m-0 p-0 list-none" role="list">
-        @for (joke of jokes; track joke.id) {
+      @for (joke of jokes; track joke.id) {
         <li role="listitem">
-            <article
-                class="bg-surface border border-default rounded-2xl p-4 pt-2 transition duration-200 ease-in-out hover:shadow-elevated hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-soft)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-surface)]"
-                tabindex="0"
-                [attr.aria-labelledby]="'joke-text-' + joke.id"
-                [attr.aria-describedby]="(joke.type || joke.category) ? 'joke-meta-' + joke.id : null"
-            >
-                <p
-                    class="mb-2 text-sm leading-relaxed"
-                    [id]="'joke-text-' + joke.id"
-                >
-                    {{ joke | jokeText }}
-                </p>
+          <article
+            class="bg-surface border border-default rounded-2xl p-4 pt-2 transition duration-200 ease-in-out hover:shadow-elevated hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-soft)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-surface)]"
+            tabindex="0"
+            [attr.aria-labelledby]="'joke-text-' + joke.id"
+            [attr.aria-describedby]="joke.type || joke.category ? 'joke-meta-' + joke.id : null"
+          >
+            <p class="mb-2 text-sm leading-relaxed" [id]="'joke-text-' + joke.id">
+              {{ joke | jokeText }}
+            </p>
 
-                @if (joke.type || joke.category) {
-                <ul
-                    class="flex flex-wrap gap-2 m-0 p-0 list-none"
-                    [id]="'joke-meta-' + joke.id"
-                    role="list"
-                >
-                    @if (joke.type) {
-                    <li>
-                        <span class="badge">
-                            {{ joke.type }}
-                        </span>
-                    </li>
-                    }
-                    @if (joke.category) {
-                    <li>
-                        <span class="badge">
-                            {{ joke.category }}
-                        </span>
-                    </li>
-                    }
-                </ul>
+            @if (joke.type || joke.category) {
+              <ul
+                class="flex flex-wrap gap-2 m-0 p-0 list-none"
+                [id]="'joke-meta-' + joke.id"
+                role="list"
+              >
+                @if (joke.type) {
+                  <li>
+                    <span class="badge">
+                      {{ joke.type }}
+                    </span>
+                  </li>
                 }
-            </article>
+                @if (joke.category) {
+                  <li>
+                    <span class="badge">
+                      {{ joke.category }}
+                    </span>
+                  </li>
+                }
+              </ul>
+            }
+          </article>
         </li>
-        }
+      }
     </ul>
-    }
+  }
 </section>
