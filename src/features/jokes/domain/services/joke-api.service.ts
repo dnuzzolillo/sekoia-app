@@ -1,17 +1,17 @@
-﻿import { Injectable } from '@angular/core';
+﻿import { inject, Injectable } from '@angular/core';
 import { HttpClient, HttpParams, HttpErrorResponse } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 import { Joke, SubmitJokeRequest } from '../models';
 
-export type GetJokesDTO = {
+export interface GetJokesDTO {
   amount: number;
   error: boolean;
   jokes: Joke[];
   message?: string;
   causedBy?: string[];
   additionalInfo?: string;
-};
+}
 
 /**
  * This service provides a wrapper around the
@@ -21,8 +21,7 @@ export type GetJokesDTO = {
 export class JokeApiService {
   /** Base URL for all requests to JokeAPI */
   private readonly baseUrl = 'https://v2.jokeapi.dev';
-
-  constructor(private http: HttpClient) {}
+  private readonly http = inject(HttpClient);
 
   /**
    * Fetch a list of jokes.

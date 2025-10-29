@@ -57,10 +57,10 @@ export class CreateJokeFormComponent {
     { code: 'pt', label: 'Portuguese' },
   ];
 
-  readonly flagOptions: Array<{
+  readonly flagOptions: {
     key: keyof NonNullable<SubmitJokeRequest['flags']>;
     label: string;
-  }> = [
+  }[] = [
     { key: 'nsfw', label: 'NSFW' },
     { key: 'religious', label: 'Religious' },
     { key: 'political', label: 'Political' },
